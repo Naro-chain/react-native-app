@@ -38,7 +38,7 @@ class SvgD3ShapePie extends Component {
         if (argChanged || props.updateD3Shape) {
             this.arcData = getArcData(this.generator, this.data.values);
             this.arcData.forEach((arcData, i) => {
-                this._components[i].setNativeProps(arcData);
+                this._components[arcData.index] && this._components[arcData.index].setNativeProps(arcData);
             });
             this.prevProps = Object.assign(this.prevProps, pick(props, args));
         }
@@ -115,7 +115,7 @@ class SvgD3ShapePie extends Component {
             this.removeAllListeners(this.props);
             this.data = this.listenToChildren(nextProps);
         }
-        return false;
+        return argChanged || childrenChanged;
     }
     componentWillUnmount() {
         this.removeAllListeners(this.props);
@@ -130,8 +130,8 @@ class SvgD3ShapePie extends Component {
                     return (
                         <D3ShapeArc
                             key={arcData.index}
-                            ref={component => (this._components[i] = component)}
-                            {...this.data.props[i]}
+                            ref={component => (this._components[arcData.index] = component)}
+                            {...this.data.props[arcData.index]}
                             {...arcData}
                         />
                     );
