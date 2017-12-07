@@ -1,6 +1,8 @@
 import { OPEN as OPEN_POLY, CLOSE as CLOSE_POLY } from '../actions/poly';
 
-const initialState = {};
+const initialState = {
+    show: true
+};
 
 export default function(state = initialState, action) {
     switch (action.type) {
