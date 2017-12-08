@@ -1,20 +1,22 @@
-import { HUD_RESIZE, HUD_CLOSE } from '../actions/hudSelection';
+import { HUD_CLOSE } from '../actions/hudSelection';
+import { SELECT_OBJECT, SELECT_OBJECT3D } from '../actions/ar';
 
 const initialState = {
-    show: false
+    visible: false
 };
 
 export default function(state = initialState, action) {
     switch (action.type) {
-        case HUD_RESIZE:
+        case SELECT_OBJECT:
+        case SELECT_OBJECT3D:
             return {
                 ...state,
-                show: false
+                visible: true
             };
         case HUD_CLOSE:
             return {
                 ...state,
-                show: true
+                visible: false
             };
         default:
             return state;
